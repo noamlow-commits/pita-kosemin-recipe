@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פיצה-ברוסקטה על פיתת כוסמין 🍕</title>
+<style>
+  :root{
+    --tomato:#e8552d;
+    --tomato-dark:#c23d1a;
+    --cheese:#ffd34e;
+    --basil:#5aa847;
+    --basil-dark:#3d7a2f;
+    --cream:#fff7ec;
+    --bowl:#fff;
+    --ink:#3a2a1e;
+    --soft:#ffe9d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Varela Round","Heebo",Arial,sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, #fff2d8 0, transparent 45%),
+      radial-gradient(circle at 85% 20%, #ffe0d0 0, transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+    padding:0 0 60px;
+  }
+
+  /* ===== Hero ===== */
+  header{
+    text-align:center;
+    padding:48px 20px 40px;
+    background:linear-gradient(135deg,var(--tomato),#ff7a4d);
+    color:#fff;
+    border-bottom-right-radius:50% 22px;
+    border-bottom-left-radius:50% 22px;
+    box-shadow:0 8px 24px rgba(226,61,26,.25);
+    position:relative;
+    overflow:hidden;
+  }
+  header .emoji-rain{font-size:30px;letter-spacing:8px;opacity:.85}
+  header h1{
+    font-size:clamp(28px,6vw,46px);
+    margin:10px 0 6px;
+    text-shadow:0 3px 0 rgba(0,0,0,.12);
+  }
+  header .sub{
+    font-size:clamp(15px,3.5vw,20px);
+    font-weight:600;
+    background:rgba(255,255,255,.22);
+    display:inline-block;
+    padding:6px 18px;
+    border-radius:999px;
+    margin-top:8px;
+  }
+  .for-kid{
+    margin-top:14px;
+    font-size:15px;
+    opacity:.95;
+  }
+
+  /* ===== Base highlight ===== */
+  .base-banner{
+    max-width:760px;
+    margin:-26px auto 0;
+    background:var(--cheese);
+    color:var(--ink);
+    border-radius:20px;
+    padding:18px 22px;
+    text-align:center;
+    font-size:clamp(16px,3.6vw,21px);
+    font-weight:800;
+    box-shadow:0 10px 26px rgba(0,0,0,.12);
+    border:4px dashed #fff;
+    position:relative;
+    z-index:2;
+  }
+  .base-banner span{display:block;font-weight:600;font-size:15px;margin-top:4px;opacity:.8}
+
+  main{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* ===== Intro idea ===== */
+  .idea{
+    background:#fff;
+    border-radius:22px;
+    padding:22px 24px;
+    margin-top:26px;
+    box-shadow:0 6px 18px rgba(58,42,30,.08);
+    border-right:8px solid var(--basil);
+  }
+  .idea h2{color:var(--basil-dark);font-size:22px;margin-bottom:8px}
+  .idea p{font-size:17px}
+  .fun-tag{
+    display:inline-block;background:var(--soft);color:var(--tomato-dark);
+    font-weight:800;padding:3px 12px;border-radius:999px;font-size:14px;
+  }
+
+  /* ===== Section titles ===== */
+  .section-title{
+    text-align:center;
+    margin:42px 0 18px;
+    font-size:clamp(22px,5vw,30px);
+    color:var(--tomato-dark);
+  }
+  .section-title small{
+    display:block;font-size:15px;color:var(--ink);opacity:.65;font-weight:600;margin-top:4px
+  }
+
+  /* ===== Bowls grid (toppings) ===== */
+  .bowls{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:16px;
+  }
+  .bowl{
+    background:var(--bowl);
+    border-radius:50% 50% 46% 46%/60% 60% 40% 40%;
+    padding:22px 14px 18px;
+    text-align:center;
+    box-shadow:0 7px 16px rgba(58,42,30,.12), inset 0 -10px 0 rgba(0,0,0,.03);
+    border:3px solid #fff;
+    transition:transform .15s ease;
+  }
+  .bowl:hover{transform:translateY(-5px) rotate(-1deg)}
+  .bowl .ico{font-size:40px;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+  .bowl h3{font-size:17px;color:var(--ink);margin-bottom:3px}
+  .bowl p{font-size:13.5px;opacity:.78}
+
+  /* ===== Steps ===== */
+  .steps{counter-reset:step;display:grid;gap:14px;margin-top:8px}
+  .step{
+    background:#fff;border-radius:16px;padding:16px 18px 16px 56px;
+    position:relative;box-shadow:0 4px 12px rgba(58,42,30,.07);font-size:16.5px;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;
+    background:var(--tomato);color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+    box-shadow:0 3px 0 var(--tomato-dark);
+  }
+  body[dir="rtl"] .step{padding:16px 56px 16px 18px}
+  body[dir="rtl"] .step::before{left:auto;right:14px}
+
+  /* ===== Variation cards ===== */
+  .variation{
+    background:#fff;border-radius:22px;padding:24px;margin-top:22px;
+    box-shadow:0 6px 18px rgba(58,42,30,.09);
+    border-top:8px solid var(--cheese);
+  }
+  .variation.sweet{border-top-color:#ff9ec4}
+  .variation h2{font-size:23px;margin-bottom:6px;color:var(--tomato-dark)}
+  .variation.sweet h2{color:#d6447f}
+  .variation .lead{font-size:16px;opacity:.85;margin-bottom:14px}
+  .ing-list{list-style:none;display:grid;gap:8px;margin:10px 0 6px}
+  .ing-list li{
+    background:var(--cream);border-radius:12px;padding:9px 14px;font-size:15.5px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .ing-list li::before{content:"🥄";font-size:18px}
+  .variation.sweet .ing-list li{background:#fff0f6}
+  .variation.sweet .ing-list li::before{content:"🍰"}
+  .tip{
+    margin-top:14px;background:var(--soft);border-radius:12px;padding:12px 16px;
+    font-size:15px;font-weight:600;color:var(--tomato-dark);
+  }
+  .variation.sweet .tip{background:#ffe3ef;color:#c43c77}
+
+  /* ===== Closing ===== */
+  .closing{
+    text-align:center;margin-top:48px;padding:30px 22px;
+    background:linear-gradient(135deg,var(--basil),#7ac15f);color:#fff;
+    border-radius:26px;box-shadow:0 10px 26px rgba(61,122,47,.25);
+  }
+  .closing h2{font-size:26px;margin-bottom:8px}
+  .closing p{font-size:17px;opacity:.95}
+  .closing .big{font-size:30px;font-weight:900;display:block;margin-top:10px}
+
+  footer{text-align:center;margin-top:34px;font-size:14px;opacity:.6}
+</style>
+</head>
+<body dir="rtl">
+
+<header>
+  <div class="emoji-rain">🍅 🧀 🌽 🍄 🫑</div>
+  <h1>פיצה-ברוסקטה של המשפחה</h1>
+  <div class="sub">על בסיס פיתת כוסמין 🌾</div>
+  <div class="for-kid">מתכון שכל אחד מרכיב לעצמו — בדיוק כמו שהוא אוהב ✨</div>
+</header>
+
+<div class="base-banner">
+  🌾 הבסיס: פיתת כוסמין
+  <span>פותחים פיתה, וממנה בונים הכל</span>
+</div>
+
+<main>
+
+  <section class="idea">
+    <h2>איך זה עובד? 🥣</h2>
+    <p>
+      שמים על השולחן <strong>קעריות קטנות</strong> עם כל מיני תוספות — והילדים חותכים
+      ומרכיבים בעצמם. אפשר שאנחנו נחתוך הכל מראש, או שנחתוך לרצועות ארוכות והם יקצצו.
+      זה נורא חמוד: <span class="fun-tag">רוצים גם מזה, גם מזה, וגם מזה!</span>
+      כל אחד עושה לעצמו את הפיצה המושלמת שלו.
+    </p>
+  </section>
+
+  <h2 class="section-title">קעריות התוספות 🍅
+    <small>תמלאו אותן, ותנו לילדים לבחור</small>
+  </h2>
+
+  <div class="bowls">
+    <div class="bowl"><span class="ico">🍅</span><h3>רוטב / רסק עגבניות</h3><p>מורחים שכבה דקה — בסיס לכל ביס</p></div>
+    <div class="bowl"><span class="ico">🫑</span><h3>פלפלים קצוצים</h3><p>כמה צבעים — ירוקים ובהירים. רצועות או קצוץ דק</p></div>
+    <div class="bowl"><span class="ico">🫒</span><h3>שמן זית</h3><p>מטפטפים מעט מעל</p></div>
+    <div class="bowl"><span class="ico">🌽</span><h3>תירס</h3><p>פשוט מפזרים מלמעלה</p></div>
+    <div class="bowl"><span class="ico">🧅</span><h3>בצל קצוץ דק</h3><p>פרוסות דקיקות — אפילו ילדים אוהבים!</p></div>
+    <div class="bowl"><span class="ico">🌿</span><h3>אורגנו ושום</h3><p>אורגנו + שום גבישי לטעם</p></div>
+    <div class="bowl"><span class="ico">🧀</span><h3>גבינה בולגרית / צפתית</h3><p>מפוררת. אם חמוד — לערבב עם שמן זית ומלח</p></div>
+    <div class="bowl"><span class="ico">🧀</span><h3>גבינה צהובה</h3><p>מגוררת מראש, נמסה יפה</p></div>
+    <div class="bowl"><span class="ico">🍄</span><h3>פטריות</h3><p>פרוסות — הולך מעולה על הדבר הזה</p></div>
+    <div class="bowl"><span class="ico">🐟</span><h3>טונה</h3><p>למי שאוהב פיצה-טונה</p></div>
+    <div class="bowl"><span class="ico">🌶️</span><h3>תבלינים וחריף</h3><p>שמן זית מתובל, תבליני פיצה, קצת חריף</p></div>
+  </div>
+
+  <h2 class="section-title">שלב אחר שלב 👩‍🍳</h2>
+  <div class="steps">
+    <div class="step">פותחים פיתת כוסמין ומורחים שכבה דקה של רוטב או רסק עגבניות.</div>
+    <div class="step">כל אחד בוחר מהקעריות ומסדר את התוספות שהוא אוהב.</div>
+    <div class="step">מפזרים גבינה מלמעלה (בולגרית / צפתית / צהובה — או הכל יחד!).</div>
+    <div class="step">מטפטפים שמן זית, מוסיפים אורגנו, שום ותבלינים לטעם.</div>
+    <div class="step">אופים / מחממים עד שהגבינה נמסה — וזהו, מוכן! 🎉</div>
+  </div>
+
+  <h2 class="section-title">וריאציות נוספות 🌈</h2>
+
+  <section class="variation">
+    <h2>🍳 אומלט עם כל התוספות</h2>
+    <p class="lead">אותו רעיון בדיוק — אבל מרכיבים אומלט. כל אחד שם את מה שהוא אוהב מהקעריות,
+      מוסיפים תוספות מלמעלה, וגם ככה עושים יותר <strong>פאן</strong>.</p>
+  </section>
+
+  <section class="variation sweet">
+    <h2>🥞 לביבות גבינה (הצד המתוק)</h2>
+    <p class="lead">רכות, מתוקות, ומגישים עם פירות מהקעריות. גם פה — הילדים מרכיבים לעצמם.</p>
+    <ul class="ing-list">
+      <li>3–4 קופסאות גבינה לבנה</li>
+      <li>ביצה אחת על כל קופסה</li>
+      <li>כ-2 כפות גדושות קמח תופח</li>
+      <li>תמצית וניל של עוגות + טיפונת סוכר</li>
+    </ul>
+    <p style="font-size:15.5px;margin-top:6px">מערבבים הכל כמו בלילת עוגה (בוחשים יפה), ומטגנים במחבת.</p>
+    <div class="tip">🍓 מגישים עם פירות: תפוזים, בננה, ענבים, אפרסק חתוך — וכל הווריאציות.
+      טיפונת דבש, וחמוציות או צימוקים מלמעלה. הילדים שמים את הפירות מהקעריות בעצמם!</div>
+  </section>
+
+  <div class="closing">
+    <h2>העיקרון פשוט 💛</h2>
+    <p>חותכים, מרכיבים, ובוחרים — כל אחד את שלו.</p>
+    <span class="big">בסוף הכל הולך אל ה-פאן! 🎉</span>
+  </div>
+
+  <footer>הוכן באהבה במטבח של נועם ושירה 👨‍👩‍👧</footer>
+
+</main>
+</body>
+</html>
